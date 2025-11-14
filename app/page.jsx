@@ -1,8 +1,9 @@
 "use client"
+import Notary from "./components/Notary";
 export default function Page() {
   return (
     <>
-      landing page
+      <Notary />
     </>
   );
 }
