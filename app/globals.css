@@ -6,7 +6,7 @@
   }
 }
 
-@keyframes fadeIn {
+@keyframes fadeInOut {
   from { 
     opacity: 0; 
     transform: translateY(10px); 
@@ -17,6 +17,22 @@
   }
 }
 
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(6px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-out {
+  /* both ensures the end state persists to avoid flicker */
+  animation: fadeInOut 0.5s ease-in-out both;
+}
+
 .animate-fade-in {
-  animation: fadeIn 0.5s ease-in-out;
+  animation: fadeIn 250ms ease-out both;
 }

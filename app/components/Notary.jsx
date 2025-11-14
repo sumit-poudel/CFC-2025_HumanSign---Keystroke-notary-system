@@ -1,9 +1,14 @@
 // src/components/NotaryPage.tsx
 'use client';
-import { Download, Activity, Clock, Type, MousePointer, AlertTriangle } from 'lucide-react';
+import { Download, Activity, Clock, Type, MousePointer, AlertTriangle, PanelRightClose } from 'lucide-react';
 import { useBiometricCapture } from '../hooks/useBiometricCapture';
 import { FileHandler } from '../libs/fshandel';
+import { useState } from 'react';
 export default function NotaryPage() {
+    const [isVisible, setIsVisible] = useState(false);
+    const showStats = () => {
+        setIsVisible(!isVisible);
+    };
     const {
         text,
         setText,
@@ -47,7 +52,7 @@ export default function NotaryPage() {
     };
 
     return (
-        <div className="animate-fade-in p-6">
+        <div className="animate-fade-in-out p-6">
             {/* Header Section */}
             <div className="mb-8">
                 <div className="flex items-center justify-between">
@@ -57,19 +62,23 @@ export default function NotaryPage() {
                             Type your document below. Your keystrokes will be captured and notarized to prove human authorship.
                         </p>
                     </div>
-
-                    {/* Confidence Badge */}
-                    <div className={`px-4 py-2 rounded-full text-sm font-medium ${getConfidenceColor(stats.humanConfidence)}`}>
-                        {getConfidenceText(stats.humanConfidence)}: {stats.humanConfidence}%
+                    <div className="flex items-center space-x-2">
+                        <div className={`px-4 py-2 rounded-full text-sm font-medium ${getConfidenceColor(stats.humanConfidence)}`}>
+                            {getConfidenceText(stats.humanConfidence)}: {stats.humanConfidence}%
+                        </div>
+                        <button onClick={showStats} className="btn-primary p-2 text-white rounded-md bg-blue-400 hover:bg-blue-600 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed">
+                            <PanelRightClose className="w-4 h-4 inline mr-2" />
+                            show Stats
+                        </button>
                     </div>
                 </div>
             </div>
 
             {/* Two-Column Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="flex gap-4 w-full  ">
 
                 {/* Left Column: Editor */}
-                <div className="space-y-6">
+                <div className="w-full space-y-6">
                     <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                         {/* Editor Header */}
                         <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
@@ -141,7 +150,8 @@ export default function NotaryPage() {
                 </div>
 
                 {/* Right Column: Live Dashboard */}
-                <div className="space-y-6">
+                {isVisible && (
+                <div className={`w-full animate-fade-in space-y-6`}>
                     <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
                         {/* Dashboard Header */}
                         <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
@@ -291,7 +301,8 @@ export default function NotaryPage() {
                         </div>
                     </div>
                 </div>
+                )}
             </div>
-        </div>
+        </div >
     );
 }
