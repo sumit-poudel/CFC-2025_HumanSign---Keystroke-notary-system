@@ -241,4 +241,24 @@ ${analysis.anomalies.length > 0
             throw new Error('Failed to create download file');
         }
     }
+    // Extract and read a .humansign file
+    static async readHumanSignFile(file) {
+        try {
+            const zip = new JSZip();
+            const zipContent = await zip.loadAsync(file);
+
+            // Read the files
+            const text = await zipContent.file('content.txt')?.async('text') || '';
+            const metadataText = await zipContent.file('metadata.json')?.async('text') || '{}';
+            const manifestText = await zipContent.file('manifest.json')?.async('text') || '{}';
+
+            const metadata = JSON.parse(metadataText);
+            const manifest = JSON.parse(manifestText);
+
+            return { text, metadata, manifest };
+        } catch (error) {
+            console.error('Error reading HumanSign file:', error);
+            throw new Error('Invalid HumanSign file format');
+        }
+    }
 }
