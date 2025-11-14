@@ -126,7 +126,7 @@ function createAPIPayload(metadata) {
  * @param {string} apiUrl - Flask API endpoint URL
  * @returns {Promise} API response
  */
-async function predictFromKeystroke(metadata, apiUrl = 'http://localhost:8000/predict') {
+async function predictFromKeystroke(metadata, apiUrl = 'http://127.0.0.1:8000/predict') {
     const payload = createAPIPayload(metadata);
 
     try {
