@@ -15,9 +15,16 @@ function extractKeystrokeFeatures(metadata) {
     const keyEvents = {};
 
     events.forEach(event => {
-        const key = event.data.key;
+        // Only process keyboard press/release events
+        if (event.type !== 'keydown' && event.type !== 'keyup') return;
+
+        const key = String(event?.data?.key ?? event?.data?.code ?? 'Unknown');
         if (!keyEvents[key]) {
             keyEvents[key] = { keydown: [], keyup: [] };
+        }
+        // Guard initialize array for this event type
+        if (!Array.isArray(keyEvents[key][event.type])) {
+            keyEvents[key][event.type] = [];
         }
         keyEvents[key][event.type].push(event);
     });
@@ -128,6 +135,7 @@ function createAPIPayload(metadata) {
  */
 async function predictFromKeystroke(metadata, apiUrl = 'http://127.0.0.1:8000/predict') {
     const payload = createAPIPayload(metadata);
+    console.log(payload);
 
     try {
         const response = await fetch(apiUrl, {
