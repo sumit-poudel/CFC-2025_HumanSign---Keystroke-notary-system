@@ -2,6 +2,7 @@
 'use client';
 import { Download, Activity, Clock, Type, MousePointer, AlertTriangle } from 'lucide-react';
 import { useBiometricCapture } from '../hooks/useBiometricCapture';
+import { FileHandler } from '../libs/fshandel';
 export default function NotaryPage() {
     const {
         text,
@@ -30,11 +31,7 @@ export default function NotaryPage() {
 
     const handleDownload = () => {
         const metadata = getBiometricMetadata();
-        console.log('Biometric Metadata:', metadata);
-        console.log('Total events captured:', metadata.events.length);
-
-        // Show capture summary
-        alert(`Ready to download!\n\nCaptured:\n• ${metadata.events.length} biometric events\n• ${stats.totalKeys} keystrokes\n• ${stats.backspaceCount} corrections\n• ${stats.pasteCount} paste events\n\nFile export will be implemented in Step 4!`);
+        FileHandler.downloadHumanSignFile(text, metadata);
     };
 
     const getConfidenceColor = (confidence) => {
@@ -118,9 +115,9 @@ export default function NotaryPage() {
                                 <button
                                     onClick={handleDownload}
                                     disabled={text.length === 0}
-                                    className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="btn-primary p-2 text-white rounded-md bg-blue-600 hover:bg-blue-700 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                                 >
-                                    <Download className="w-4 h-4 mr-2" />
+                                    <Download className="w-4 h-4 inline mr-2" />
                                     Download Notarized File
                                 </button>
                             </div>
