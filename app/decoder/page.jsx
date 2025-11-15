@@ -2,7 +2,7 @@
 'use client';
 import { useState, useCallback } from 'react';
 import { FileHandler } from '../libs/fshandel';
-import { predictFromKeystroke } from '../libs/post';
+import { predictFromKeystrokeAndPaste } from '../libs/post';
 import DropFile from '../components/dropFile';
 import { AlertTriangle, CheckCircle, Clock, Type, Activity } from 'lucide-react';
 
@@ -16,7 +16,7 @@ export default function Decoder() {
         setError(null);
         setAnalysis(null);
         setFileData(null);
-        
+
         if (acceptedFiles.length === 0) return;
 
         const file = acceptedFiles[0];
@@ -32,7 +32,7 @@ export default function Decoder() {
             setFileData({ text, metadata, manifest });
 
             // Run AI detection analysis
-            const mlAnalysis = await predictFromKeystroke(metadata);
+            const mlAnalysis = await predictFromKeystrokeAndPaste(metadata, manifest);
             setAnalysis(mlAnalysis);
 
         } catch (err) {
@@ -202,7 +202,7 @@ export default function Decoder() {
                                         <ul className="space-y-1">
                                             {fileData.manifest.analysis.anomalies.map((anomaly, index) => (
                                                 <li key={index} className="flex items-start space-x-2 text-sm text-amber-700">
-                                                    <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                                                    <AlertTriangle className="w-4 h-4 mt-0.5 " />
                                                     <span>{anomaly}</span>
                                                 </li>
                                             ))}
